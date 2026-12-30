@@ -149,26 +149,31 @@
       from { margin-top: -11px; }
       to { margin-top: 13px; }
     }
-    .app:nth-child(1) { --x: 12%; --y: 22%; --delay: 100ms; --duration: 6.8s; --brand: #1ed760; }
-    .app:nth-child(2) { --x: 85%; --y: 19%; --delay: 260ms; --duration: 7.4s; --brand: #ff4545; }
-    .app:nth-child(3) { --x: 8%; --y: 67%; --delay: 420ms; --duration: 8s; --brand: #fff; }
-    .app:nth-child(4) { --x: 91%; --y: 65%; --delay: 580ms; --duration: 7s; --brand: #fff; }
-    .app:nth-child(5) { --x: 25%; --y: 83%; --delay: 740ms; --duration: 8.4s; --brand: #a78bfa; }
-    .app:nth-child(6) { --x: 75%; --y: 84%; --delay: 900ms; --duration: 7.6s; --brand: #f5a623; }
-    .app:nth-child(7) { --x: 50%; --y: 10%; --delay: 1060ms; --duration: 8.2s; --brand: #fff; }
+    /* Nine supported platforms, arranged around the hero so they appear in the first viewport. */
+    .app:nth-child(1) { --x: 8%; --y: 43%; --delay: 100ms; --duration: 6.8s; --brand: #1ed760; }
+    .app:nth-child(2) { --x: 92%; --y: 43%; --delay: 220ms; --duration: 7.4s; --brand: #ff4545; }
+    .app:nth-child(3) { --x: 12%; --y: 72%; --delay: 340ms; --duration: 8s; --brand: #fff; }
+    .app:nth-child(4) { --x: 88%; --y: 72%; --delay: 460ms; --duration: 7s; --brand: #fff; }
+    .app:nth-child(5) { --x: 31%; --y: 88%; --delay: 580ms; --duration: 8.4s; --brand: #a78bfa; }
+    .app:nth-child(6) { --x: 69%; --y: 88%; --delay: 700ms; --duration: 7.6s; --brand: #00a8e0; }
+    .app:nth-child(7) { --x: 50%; --y: 7%; --delay: 820ms; --duration: 8.2s; --brand: #fff; }
+    .app:nth-child(8) { --x: 20%; --y: 17%; --delay: 940ms; --duration: 7.8s; --brand: #1428a0; }
+    .app:nth-child(9) { --x: 80%; --y: 17%; --delay: 1060ms; --duration: 8.6s; --brand: #ff6b35; }
     @media (max-width: 700px) {
       .stage { padding: 78px 14px 38px; }
       .hero { padding: 30px 12px; }
       .app { width: 54px; height: 54px; border-radius: 17px; }
       .app img { width: 26px; height: 26px; }
       .app .fallback { font-size: 19px; }
-      .app:nth-child(1) { --x: 12%; --y: 12%; }
-      .app:nth-child(2) { --x: 87%; --y: 12%; }
-      .app:nth-child(3) { --x: 8%; --y: 48%; }
-      .app:nth-child(4) { --x: 92%; --y: 48%; }
-      .app:nth-child(5) { --x: 14%; --y: 83%; }
-      .app:nth-child(6) { --x: 86%; --y: 83%; }
-      .app:nth-child(7) { --x: 50%; --y: 93%; }
+      .app:nth-child(1) { --x: 8%; --y: 34%; }
+      .app:nth-child(2) { --x: 92%; --y: 34%; }
+      .app:nth-child(3) { --x: 8%; --y: 59%; }
+      .app:nth-child(4) { --x: 92%; --y: 59%; }
+      .app:nth-child(5) { --x: 17%; --y: 86%; }
+      .app:nth-child(6) { --x: 83%; --y: 86%; }
+      .app:nth-child(7) { --x: 50%; --y: 7%; }
+      .app:nth-child(8) { --x: 25%; --y: 13%; }
+      .app:nth-child(9) { --x: 75%; --y: 13%; }
       .supported { margin-top: 38px; }
       .steps { margin-top: 38px; padding: 18px; }
     }
@@ -186,15 +191,17 @@
       <div class="app" data-name="GitHub" style="--brand:#fff"><img src="https://cdn.simpleicons.org/github/FFFFFF" alt="GitHub" /><span class="fallback" hidden>GH</span></div>
       <div class="app" data-name="Notion" style="--brand:#fff"><img src="https://cdn.simpleicons.org/notion/FFFFFF" alt="Notion" /><span class="fallback" hidden>N</span></div>
       <div class="app" data-name="Figma" style="--brand:#a78bfa"><img src="https://cdn.simpleicons.org/figma/A78BFA" alt="Figma" /><span class="fallback" hidden>F</span></div>
-      <div class="app" data-name="IndiGo" style="--brand:#7da7ff"><span class="fallback">6E</span></div>
+      <div class="app" data-name="Prime Video" style="--brand:#00a8e0"><img src="https://cdn.simpleicons.org/primevideo/00A8E0" alt="Prime Video" /><span class="fallback" hidden>PV</span></div>
       <div class="app" data-name="Apple" style="--brand:#fff"><img src="https://cdn.simpleicons.org/apple/FFFFFF" alt="Apple" /><span class="fallback" hidden>A</span></div>
+      <div class="app" data-name="Samsung" style="--brand:#1428a0"><img src="https://cdn.simpleicons.org/samsung/4D6DE3" alt="Samsung" /><span class="fallback" hidden>S</span></div>
+      <div class="app" data-name="UNiDAYS" style="--brand:#ff6b35"><span class="fallback">U</span></div>
     </div>
 
     <section class="hero">
       <div class="eyebrow"><i></i> CHROME EXTENSION · MANIFEST V3</div>
       <h1>Student access,<br /><span>simplified.</span></h1>
       <p class="subtitle">
-        Perq detects student-eligible platforms as you browse and surfaces verified student discounts, eligibility rules, and ID verification steps for Spotify, YouTube, GitHub, Notion, Figma, IndiGo, and Apple.
+        Perq helps students discover student offers and eligibility guidance across Spotify, YouTube, Prime Video, Apple, GitHub, Notion, Figma, Samsung, and UNiDAYS.
       </p>
       <div class="actions">
         <a class="btn btn-primary" href="https://github.com/roxanette/perq/archive/refs/heads/main.zip">Download Extension (.zip)</a>
