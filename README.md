@@ -61,21 +61,13 @@ cd perq
 5. Select the project folder.
 6. Visit a supported website and explore available student offers.
 
-## Deployment — Vercel
+## Live Demo
 
-Perq's web interface can be deployed using Vercel.
+Explore Perq here:
 
-1. Push the project to your GitHub repository.
-2. Visit [Vercel](https://vercel.com/).
-3. Sign in using your GitHub account.
-4. Select **Add New Project**.
-5. Import the `roxanette/perq` repository.
-6. Configure the framework preset and build settings according to the web application's structure.
-7. Click **Deploy**.
+**[Perq — Student Access, Simplified](https://perq-eta.vercel.app/)**
 
-Once deployment is complete, Vercel will provide a public URL for the project.
-
-**Live Demo:** Coming Soon
+The Perq web interface is deployed on Vercel and publicly accessible.
 
 ## Privacy
 
