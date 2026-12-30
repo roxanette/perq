@@ -296,15 +296,26 @@
   }
 
   function resolveCategory(config, hostname) {
+    const host = String(hostname || "").toLowerCase().replace(/^www\./, "");
     const categories = config.categories || FALLBACK_CONFIG.categories;
-    const matchedCat =
-      categories.find((cat) => Array.isArray(cat.matches) && cat.matches.some((m) => hostname.includes(m))) ||
-      categories[0];
 
-    const primaryIndex = Math.max(
-      0,
-      matchedCat.offers.findIndex((o) => hostname.includes(o.match))
+    // The config stores short platform keys (for example "notion" and
+    // "primevideo"), not full domain names. Match those keys in the hostname.
+    const matchesHost = (value) => {
+      const key = String(value || "").toLowerCase().trim();
+      return Boolean(key) && host.includes(key);
+    };
+
+    const matchedCat = categories.find(
+      (cat) => Array.isArray(cat.matches) && cat.matches.some(matchesHost)
     );
+
+    if (!matchedCat || !Array.isArray(matchedCat.offers) || matchedCat.offers.length === 0) {
+      return null;
+    }
+
+    const primaryIndex = matchedCat.offers.findIndex((offer) => matchesHost(offer.match));
+    if (primaryIndex < 0) return null;
 
     return { category: matchedCat, activeIndex: primaryIndex };
   }
@@ -339,7 +350,10 @@
 
     ensureFontLoaded();
 
-    const { category, activeIndex: primaryIndex } = resolveCategory(config, hostname);
+    const resolved = resolveCategory(config, hostname);
+    if (!resolved) return;
+
+    const { category, activeIndex: primaryIndex } = resolved;
     const primaryOffer = category.offers[primaryIndex];
     const similarOffers = category.offers.filter((_, idx) => idx !== primaryIndex);
 

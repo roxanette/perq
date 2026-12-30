@@ -3,7 +3,9 @@
   "name": "Perq — Student Access, Simplified",
   "version": "1.0",
   "description": "Auto-detects student perks & shows exact ID-card verification steps.",
-  "permissions": ["storage"],
+  "permissions": [
+    "storage"
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_title": "Open Perq Vault"
@@ -15,13 +17,17 @@
         "*://*.youtube.com/*",
         "*://*.github.com/*",
         "*://*.notion.so/*",
+        "*://*.notion.com/*",
         "*://*.figma.com/*",
-        "*://*.goindigo.in/*",
-        "*://*.airindia.com/*",
+        "*://*.primevideo.com/*",
+        "*://*.myunidays.com/*",
         "*://*.samsung.com/*",
         "*://*.apple.com/*"
       ],
-      "js": ["content.js"]
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
     }
   ]
 }
