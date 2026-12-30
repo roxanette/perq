@@ -3,240 +3,272 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08090d" />
   <title>Perq — Student Access, Simplified</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0c0e12;
-      --surface: #151921;
-      --surface-hover: #1c222d;
-      --silver: #e6edf3;
-      --silver-muted: #9fb3c8;
-      --border: rgba(159, 179, 200, 0.18);
-      --accent: #38bdf8;
-      --accent-dim: rgba(56, 189, 248, 0.14);
-      --text: #f0f4f8;
-      --muted: #8b9bb0;
+      color-scheme: dark;
+      --bg: #08090d;
+      --text: #f5f7fb;
+      --muted: #a1a6b3;
+      --line: rgba(255,255,255,.11);
+      --accent: #a78bfa;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
     body {
       margin: 0;
-      padding: 0;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(56, 189, 248, 0.09), transparent),
-        linear-gradient(to right, rgba(159, 179, 200, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(159, 179, 200, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 48px 48px, 48px 48px;
-      color: var(--text);
-      font-family: "Inter", -apple-system, sans-serif;
-      font-size: 16px;
-      -webkit-font-smoothing: antialiased;
       min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(102,76,190,.18), transparent 42%),
+        radial-gradient(ellipse at 15% 10%, rgba(43,117,180,.10), transparent 35%),
+        var(--bg);
+      font-family: "DM Sans", sans-serif;
     }
-
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; opacity: .28;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+    .stage {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+      padding: 90px 24px 60px;
+    }
     .hero {
-      max-width: 720px;
-      margin: 72px auto 56px;
-      padding: 0 24px;
-      text-align: left;
+      position: relative;
+      z-index: 3;
+      width: min(760px, 100%);
+      text-align: center;
+      padding: 44px 28px;
+      animation: hero-in 900ms cubic-bezier(.2,.8,.2,1) both;
     }
-
+    @keyframes hero-in {
+      from { opacity: 0; transform: translateY(18px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--silver-muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
-      margin-bottom: 20px;
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px;
+      background: rgba(255,255,255,.045); color: #c4c8d2;
+      font-size: 11px; font-weight: 700; letter-spacing: .13em;
     }
-
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 2px;
-      background: var(--accent);
+    .eyebrow i {
+      width: 7px; height: 7px; border-radius: 50%; background: #a78bfa;
+      box-shadow: 0 0 14px #a78bfa;
     }
-
     h1 {
-      font-family: "Space Grotesk", sans-serif;
-      font-weight: 700;
-      font-size: clamp(2.4rem, 5.4vw, 3.4rem);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin: 0 0 16px;
-      color: var(--silver);
+      margin: 25px 0 17px;
+      font: 700 clamp(3rem, 8vw, 6.2rem)/.98 "Space Grotesk", sans-serif;
+      letter-spacing: -.075em;
     }
-
     h1 span {
-      color: var(--accent);
+      color: transparent;
+      background: linear-gradient(100deg, #c4b5fd 5%, #8b9cff 48%, #67e8f9 95%);
+      -webkit-background-clip: text; background-clip: text;
     }
-
     .subtitle {
-      color: var(--muted);
-      font-size: 1.02rem;
-      font-weight: 400;
-      line-height: 1.68;
-      max-width: 600px;
-      margin: 0 0 30px;
+      max-width: 590px; margin: 0 auto;
+      color: var(--muted); font-size: clamp(1rem, 2vw, 1.12rem); line-height: 1.75;
     }
-
     .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 40px;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 12px;
+      margin-top: 31px;
     }
-
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-family: "Inter", sans-serif;
-      font-size: 0.94rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 0 20px; border-radius: 12px;
+      text-decoration: none; font-size: .93rem; font-weight: 700;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
     }
-
-    .btn:hover {
-      transform: translateY(-1px);
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { color: #11101a; background: #f2efff; border: 1px solid #f2efff; }
+    .btn-primary:hover { background: white; }
+    .btn-secondary { color: #e4e2ee; background: rgba(255,255,255,.055); border: 1px solid var(--line); }
+    .btn-secondary:hover { border-color: rgba(196,181,253,.65); background: rgba(167,139,250,.12); }
+    .supported {
+      margin: 56px auto 0; color: #737987; font-size: .72rem;
+      font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
     }
-
-    .btn-primary {
-      background: var(--silver);
-      color: #0c0e12;
-      border: 1px solid var(--silver);
-    }
-
-    .btn-primary:hover {
-      background: #ffffff;
-      border-color: #ffffff;
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--silver-muted);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-hover);
-      border-color: var(--accent);
-      color: var(--silver);
-    }
-
     .steps {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 26px 28px;
+      width: min(680px, 100%); margin: 55px auto 0; padding: 21px 24px;
+      text-align: left; border: 1px solid var(--line); border-radius: 18px;
+      background: rgba(17,19,27,.72); backdrop-filter: blur(16px);
     }
+    .steps h2 { margin: 0 0 10px; font: 600 1.08rem "Space Grotesk", sans-serif; }
+    .steps ol { margin: 0; padding-left: 20px; color: #a9afbd; line-height: 1.85; font-size: .9rem; }
+    .steps li::marker { color: #b7a5ff; }
+    code { color: #e4ddff; background: rgba(167,139,250,.12); padding: 2px 6px; border-radius: 5px; }
+    footer { margin-top: 26px; color: #777d8b; font-size: .82rem; }
+    footer a { color: #b9b0d8; text-decoration: none; }
+    footer a:hover { color: white; }
 
-    .steps h2 {
-      font-family: "Space Grotesk", sans-serif;
-      font-weight: 600;
-      color: var(--silver);
-      font-size: 1.2rem;
-      letter-spacing: -0.02em;
-      margin: 0 0 14px;
+    /* Floating app tiles */
+    .float-field { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+    .app {
+      --x: 50vw; --y: 50vh; --dx: 0px; --dy: 0px; --delay: 0ms; --duration: 7s;
+      position: absolute; left: var(--x); top: var(--y);
+      width: 76px; height: 76px; display: grid; place-items: center;
+      border: 1px solid rgba(255,255,255,.15); border-radius: 23px;
+      background: linear-gradient(145deg, rgba(38,40,55,.94), rgba(15,17,25,.88));
+      box-shadow: 0 18px 55px rgba(0,0,0,.42), inset 0 1px rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+      opacity: 0; transform: translate(-50%,-50%) scale(.12) translateZ(0);
+      animation: pop-float 1.15s cubic-bezier(.16,1.2,.3,1) var(--delay) forwards,
+                 drift var(--duration) ease-in-out calc(var(--delay) + 1.15s) infinite alternate;
+      transition: left .42s cubic-bezier(.2,.8,.2,1), top .42s cubic-bezier(.2,.8,.2,1),
+                  transform .42s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
+      pointer-events: auto; cursor: default; will-change: left, top, transform;
     }
-
-    .steps ol {
-      margin: 0;
-      padding-left: 20px;
-      color: var(--silver-muted);
-      line-height: 1.85;
-      font-size: 0.95rem;
+    .app img { width: 35px; height: 35px; object-fit: contain; }
+    .app .fallback { color: var(--brand, white); font: 700 25px "Space Grotesk", sans-serif; }
+    .app::after {
+      content: attr(data-name); position: absolute; top: calc(100% + 9px); left: 50%;
+      transform: translateX(-50%); color: rgba(232,235,245,.68); font-size: 10px;
+      font-weight: 600; letter-spacing: .04em; white-space: nowrap;
+      opacity: 0; transition: opacity .2s ease;
     }
-
-    .steps li::marker {
-      color: var(--accent);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.88em;
-      font-weight: 500;
+    .app:hover::after { opacity: 1; }
+    @keyframes pop-float {
+      0% { opacity: 0; transform: translate(-50%,-50%) scale(.12) rotate(-18deg); filter: blur(8px); }
+      68% { opacity: 1; transform: translate(-50%,-50%) scale(1.16) rotate(5deg); filter: blur(0); }
+      100% { opacity: 1; transform: translate(-50%,-50%) scale(1) rotate(0); filter: blur(0); }
     }
-
-    code {
-      font-family: "JetBrains Mono", monospace;
-      background: #0c0e12;
-      border: 1px solid var(--border);
-      color: var(--silver);
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-size: 0.85em;
+    @keyframes drift {
+      from { margin-top: -11px; }
+      to { margin-top: 13px; }
     }
-
-    footer {
-      margin-top: 36px;
-      color: var(--muted);
-      font-size: 0.85rem;
+    .app:nth-child(1) { --x: 12%; --y: 22%; --delay: 100ms; --duration: 6.8s; --brand: #1ed760; }
+    .app:nth-child(2) { --x: 85%; --y: 19%; --delay: 260ms; --duration: 7.4s; --brand: #ff4545; }
+    .app:nth-child(3) { --x: 8%; --y: 67%; --delay: 420ms; --duration: 8s; --brand: #fff; }
+    .app:nth-child(4) { --x: 91%; --y: 65%; --delay: 580ms; --duration: 7s; --brand: #fff; }
+    .app:nth-child(5) { --x: 25%; --y: 83%; --delay: 740ms; --duration: 8.4s; --brand: #a78bfa; }
+    .app:nth-child(6) { --x: 75%; --y: 84%; --delay: 900ms; --duration: 7.6s; --brand: #f5a623; }
+    .app:nth-child(7) { --x: 50%; --y: 10%; --delay: 1060ms; --duration: 8.2s; --brand: #fff; }
+    @media (max-width: 700px) {
+      .stage { padding: 78px 14px 38px; }
+      .hero { padding: 30px 12px; }
+      .app { width: 54px; height: 54px; border-radius: 17px; }
+      .app img { width: 26px; height: 26px; }
+      .app .fallback { font-size: 19px; }
+      .app:nth-child(1) { --x: 12%; --y: 12%; }
+      .app:nth-child(2) { --x: 87%; --y: 12%; }
+      .app:nth-child(3) { --x: 8%; --y: 48%; }
+      .app:nth-child(4) { --x: 92%; --y: 48%; }
+      .app:nth-child(5) { --x: 14%; --y: 83%; }
+      .app:nth-child(6) { --x: 86%; --y: 83%; }
+      .app:nth-child(7) { --x: 50%; --y: 93%; }
+      .supported { margin-top: 38px; }
+      .steps { margin-top: 38px; padding: 18px; }
     }
-
-    footer a {
-      color: var(--silver-muted);
-      text-decoration: none;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1px;
-    }
-
-    footer a:hover {
-      color: var(--accent);
-      border-color: var(--accent);
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .app { opacity: 1; transform: translate(-50%,-50%) scale(1); }
     }
   </style>
 </head>
 <body>
-  <main class="hero">
-    <div class="eyebrow">
-      <span class="eyebrow-dot"></span>
-      CHROME EXTENSION · MANIFEST V3
-    </div>
-    <h1>Student access, <span>simplified.</span></h1>
-    <p class="subtitle">
-      Perq detects student-eligible platforms as you browse and surfaces verified student discounts, eligibility rules, and ID verification steps for Spotify, YouTube, GitHub, Notion, Figma, IndiGo, and Apple.
-    </p>
-
-    <div class="actions">
-      <a class="btn btn-primary" href="https://github.com/roxanette/perq/archive/refs/heads/main.zip">
-        Download Extension (.zip)
-      </a>
-      <a class="btn btn-secondary" href="https://github.com/roxanette/perq">
-        View Source on GitHub
-      </a>
+  <main class="stage" id="stage">
+    <div class="float-field" aria-label="Supported platforms">
+      <div class="app" data-name="Spotify" style="--brand:#1ed760"><img src="https://cdn.simpleicons.org/spotify/1ED760" alt="Spotify" /><span class="fallback" hidden>S</span></div>
+      <div class="app" data-name="YouTube" style="--brand:#ff4545"><img src="https://cdn.simpleicons.org/youtube/FF4545" alt="YouTube" /><span class="fallback" hidden>Y</span></div>
+      <div class="app" data-name="GitHub" style="--brand:#fff"><img src="https://cdn.simpleicons.org/github/FFFFFF" alt="GitHub" /><span class="fallback" hidden>GH</span></div>
+      <div class="app" data-name="Notion" style="--brand:#fff"><img src="https://cdn.simpleicons.org/notion/FFFFFF" alt="Notion" /><span class="fallback" hidden>N</span></div>
+      <div class="app" data-name="Figma" style="--brand:#a78bfa"><img src="https://cdn.simpleicons.org/figma/A78BFA" alt="Figma" /><span class="fallback" hidden>F</span></div>
+      <div class="app" data-name="IndiGo" style="--brand:#7da7ff"><span class="fallback">6E</span></div>
+      <div class="app" data-name="Apple" style="--brand:#fff"><img src="https://cdn.simpleicons.org/apple/FFFFFF" alt="Apple" /><span class="fallback" hidden>A</span></div>
     </div>
 
-    <section class="steps">
-      <h2>Local setup for teammates</h2>
-      <ol>
-        <li>Download the <strong>.zip</strong> archive and extract the folder.</li>
-        <li>Open Chrome and navigate to <code>chrome://extensions</code>.</li>
-        <li>Enable <strong>Developer mode</strong> using the toggle in the top-right corner.</li>
-        <li>Click <strong>Load unpacked</strong> and select the extracted <code>perq-main</code> directory.</li>
-        <li>Open <strong>YouTube</strong>, <strong>Spotify</strong>, or <strong>GitHub</strong> to verify the Perq banner.</li>
-      </ol>
+    <section class="hero">
+      <div class="eyebrow"><i></i> CHROME EXTENSION · MANIFEST V3</div>
+      <h1>Student access,<br /><span>simplified.</span></h1>
+      <p class="subtitle">
+        Perq detects student-eligible platforms as you browse and surfaces verified student discounts, eligibility rules, and ID verification steps for Spotify, YouTube, GitHub, Notion, Figma, IndiGo, and Apple.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/roxanette/perq/archive/refs/heads/main.zip">Download Extension (.zip)</a>
+        <a class="btn btn-secondary" href="https://github.com/roxanette/perq">View Source on GitHub</a>
+      </div>
+      <div class="supported">Your favourite platforms · One student-friendly place</div>
+      <section class="steps">
+        <h2>Get started with Perq</h2>
+        <ol>
+          <li>Download the <strong>.zip</strong> archive and extract the folder.</li>
+          <li>Open Chrome and navigate to <code>chrome://extensions</code>.</li>
+          <li>Enable <strong>Developer mode</strong> in the top-right corner.</li>
+          <li>Click <strong>Load unpacked</strong> and select the extracted <code>perq-main</code> directory.</li>
+        </ol>
+      </section>
+      <footer>Rohini S R · <a href="privacy.html">Privacy Policy</a></footer>
     </section>
-
-    <footer>
-      Rohini S R · <a href="privacy.html">Privacy Policy</a>
-    </footer>
   </main>
+
+  <script>
+    // Let each app tile gently move away from the pointer without leaving the screen.
+    const tiles = [...document.querySelectorAll(".app")];
+    const stage = document.querySelector("#stage");
+    let pointer = { x: -1000, y: -1000 };
+
+    function moveTilesAway() {
+      const bounds = stage.getBoundingClientRect();
+      tiles.forEach((tile) => {
+        const rect = tile.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = cx - pointer.x;
+        const dy = cy - pointer.y;
+        const distance = Math.hypot(dx, dy);
+        const radius = 145;
+        if (distance < radius) {
+          const force = (radius - distance) / radius;
+          const length = Math.max(distance, 1);
+          const push = 54 * force;
+          const baseX = parseFloat(getComputedStyle(tile).getPropertyValue("--x"));
+          const baseY = parseFloat(getComputedStyle(tile).getPropertyValue("--y"));
+          const targetX = Math.min(bounds.width - 42, Math.max(42, (baseX / 100) * bounds.width + (dx / length) * push));
+          const targetY = Math.min(bounds.height - 42, Math.max(42, (baseY / 100) * bounds.height + (dy / length) * push));
+          tile.style.left = `${targetX}px`;
+          tile.style.top = `${targetY}px`;
+          tile.style.transform = "translate(-50%,-50%) scale(1.08)";
+          tile.style.boxShadow = "0 25px 65px rgba(112,91,210,.32), inset 0 1px rgba(255,255,255,.16)";
+        } else {
+          tile.style.left = "";
+          tile.style.top = "";
+          tile.style.transform = "";
+          tile.style.boxShadow = "";
+        }
+      });
+    }
+    stage.addEventListener("pointermove", (event) => {
+      pointer = { x: event.clientX, y: event.clientY };
+      moveTilesAway();
+    });
+    stage.addEventListener("pointerleave", () => {
+      pointer = { x: -1000, y: -1000 };
+      moveTilesAway();
+    });
+    window.addEventListener("resize", () => {
+      pointer = { x: -1000, y: -1000 };
+      moveTilesAway();
+    });
+    tiles.forEach((tile) => {
+      const img = tile.querySelector("img");
+      if (img) img.addEventListener("error", () => {
+        img.hidden = true;
+        tile.querySelector(".fallback").hidden = false;
+      });
+    });
+  </script>
 </body>
 </html>
