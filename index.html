@@ -114,73 +114,68 @@
     footer a { color: #b9b0d8; text-decoration: none; }
     footer a:hover { color: white; }
 
-    /* Floating app tiles */
+    /* Nine separate app tiles: subtle idle motion and gentle pointer dodge */
     .float-field { position: fixed; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }
     .app {
-      --x: 50vw; --y: 50vh; --dx: 0px; --dy: 0px; --delay: 0ms; --duration: 7s;
+      --x: 50vw; --y: 50vh; --push-x: 0px; --push-y: 0px; --delay: 0ms; --duration: 7s;
       position: absolute; left: var(--x); top: var(--y);
-      translate: calc(-50% + var(--push-x, 0px)) calc(-50% + var(--push-y, 0px));
+      translate: calc(-50% + var(--push-x)) calc(-50% + var(--push-y));
       width: 76px; height: 76px; display: grid; place-items: center;
       border: 1px solid rgba(255,255,255,.15); border-radius: 23px;
       background: linear-gradient(145deg, rgba(38,40,55,.94), rgba(15,17,25,.88));
       box-shadow: 0 18px 55px rgba(0,0,0,.42), inset 0 1px rgba(255,255,255,.12);
       backdrop-filter: blur(12px);
-      opacity: 0; transform: scale(.08) rotate(-22deg);
-      animation: pop-in 1.45s cubic-bezier(.16,1.25,.3,1) var(--delay) both,
-                 drift var(--duration) ease-in-out calc(var(--delay) + 1.45s) infinite alternate;
-      transition: translate .42s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
-      pointer-events: auto; cursor: default; will-change: left, top, transform;
+      opacity: 1;
+      animation: gentle-float var(--duration) ease-in-out var(--delay) infinite alternate;
+      transition: translate .48s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
+      pointer-events: auto; cursor: default;
+      will-change: translate;
     }
     .app img { width: 35px; height: 35px; object-fit: contain; }
+    .app svg { width: 42px; height: 42px; }
     .app .fallback { color: var(--brand, white); font: 700 25px "Space Grotesk", sans-serif; }
     .app::after {
       content: attr(data-name); position: absolute; top: calc(100% + 9px); left: 50%;
-      transform: translateX(-50%); color: rgba(232,235,245,.68); font-size: 10px;
+      transform: translateX(-50%); color: rgba(232,235,245,.72); font-size: 10px;
       font-weight: 600; letter-spacing: .04em; white-space: nowrap;
       opacity: 0; transition: opacity .2s ease;
     }
     .app:hover::after { opacity: 1; }
-    @keyframes pop-in {
-      0% { opacity: 0; transform: scale(.08) rotate(-22deg); filter: blur(10px); }
-      48% { opacity: 1; transform: scale(1.28) rotate(7deg); filter: blur(0); }
-      72% { opacity: 1; transform: scale(.92) rotate(-3deg); }
-      100% { opacity: 1; transform: scale(1) rotate(0); filter: blur(0); }
+    @keyframes gentle-float {
+      from { margin-top: -5px; }
+      to { margin-top: 5px; }
     }
-    @keyframes drift {
-      from { margin-top: -11px; }
-      to { margin-top: 13px; }
-    }
-    /* All nine supported platforms stay within the opening viewport. */
-    .app:nth-child(1) { --x: 8vw; --y: 38vh; --delay: 80ms; --duration: 6.8s; --brand: #1ed760; }
-    .app:nth-child(2) { --x: 92vw; --y: 38vh; --delay: 170ms; --duration: 7.4s; --brand: #ff4545; }
-    .app:nth-child(3) { --x: 22vw; --y: 17vh; --delay: 260ms; --duration: 8s; --brand: #1428a0; }
-    .app:nth-child(4) { --x: 78vw; --y: 17vh; --delay: 350ms; --duration: 7s; --brand: #ff6b35; }
-    .app:nth-child(5) { --x: 13vw; --y: 75vh; --delay: 440ms; --duration: 8.4s; --brand: #a78bfa; }
-    .app:nth-child(6) { --x: 87vw; --y: 75vh; --delay: 530ms; --duration: 7.6s; --brand: #00a8e0; }
-    .app:nth-child(7) { --x: 50vw; --y: 8vh; --delay: 620ms; --duration: 8.2s; --brand: #fff; }
-    .app:nth-child(8) { --x: 27vw; --y: 88vh; --delay: 710ms; --duration: 7.8s; --brand: #fff; }
-    .app:nth-child(9) { --x: 73vw; --y: 88vh; --delay: 800ms; --duration: 8.6s; --brand: #fff; }
+    /* Spread around the viewport, leaving the centre clear for the Perq message. */
+    .app:nth-child(1) { --x: 7vw; --y: 35vh; --delay: -1s; --duration: 7.2s; --brand: #1ed760; }
+    .app:nth-child(2) { --x: 93vw; --y: 35vh; --delay: -3s; --duration: 8s; --brand: #ff4545; }
+    .app:nth-child(3) { --x: 24vw; --y: 11vh; --delay: -2s; --duration: 7.8s; --brand: #1428a0; }
+    .app:nth-child(4) { --x: 76vw; --y: 11vh; --delay: -4s; --duration: 8.4s; --brand: #ff6b35; }
+    .app:nth-child(5) { --x: 7vw; --y: 72vh; --delay: -2.5s; --duration: 8.6s; --brand: #a78bfa; }
+    .app:nth-child(6) { --x: 93vw; --y: 72vh; --delay: -1.5s; --duration: 7.6s; --brand: #00a8e0; }
+    .app:nth-child(7) { --x: 50vw; --y: 7vh; --delay: -3.5s; --duration: 8.2s; --brand: #fff; }
+    .app:nth-child(8) { --x: 28vw; --y: 89vh; --delay: -5s; --duration: 7.9s; --brand: #fff; }
+    .app:nth-child(9) { --x: 72vw; --y: 89vh; --delay: -4.5s; --duration: 8.8s; --brand: #fff; }
     @media (max-width: 700px) {
       .stage { padding: 78px 14px 38px; }
       .hero { padding: 30px 12px; }
-      .app { width: 54px; height: 54px; border-radius: 17px; }
-      .app img { width: 26px; height: 26px; }
-      .app .fallback { font-size: 19px; }
-      .app:nth-child(1) { --x: 9vw; --y: 34vh; }
-      .app:nth-child(2) { --x: 91vw; --y: 34vh; }
-      .app:nth-child(3) { --x: 15vw; --y: 15vh; }
-      .app:nth-child(4) { --x: 85vw; --y: 15vh; }
-      .app:nth-child(5) { --x: 9vw; --y: 70vh; }
-      .app:nth-child(6) { --x: 91vw; --y: 70vh; }
-      .app:nth-child(7) { --x: 50vw; --y: 7vh; }
-      .app:nth-child(8) { --x: 30vw; --y: 88vh; }
-      .app:nth-child(9) { --x: 70vw; --y: 88vh; }
+      .app { width: 52px; height: 52px; border-radius: 16px; }
+      .app img { width: 25px; height: 25px; }
+      .app svg { width: 31px; height: 31px; }
+      .app .fallback { font-size: 18px; }
+      .app:nth-child(1) { --x: 8vw; --y: 30vh; }
+      .app:nth-child(2) { --x: 92vw; --y: 30vh; }
+      .app:nth-child(3) { --x: 20vw; --y: 9vh; }
+      .app:nth-child(4) { --x: 80vw; --y: 9vh; }
+      .app:nth-child(5) { --x: 8vw; --y: 69vh; }
+      .app:nth-child(6) { --x: 92vw; --y: 69vh; }
+      .app:nth-child(7) { --x: 50vw; --y: 5vh; }
+      .app:nth-child(8) { --x: 27vw; --y: 91vh; }
+      .app:nth-child(9) { --x: 73vw; --y: 91vh; }
       .supported { margin-top: 38px; }
       .steps { margin-top: 38px; padding: 18px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .app { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+      .app { animation: none; transition: none; }
     }
   </style>
 </head>
@@ -223,9 +218,7 @@
   </main>
 
   <script>
-    // Tiles burst into view, then gently dodge the pointer and return to their resting spots.
     const tiles = [...document.querySelectorAll(".app")];
-    const stage = document.querySelector("#stage");
     let pointer = { x: -1000, y: -1000 };
     let frame = 0;
 
@@ -239,14 +232,14 @@
           const dx = cx - pointer.x;
           const dy = cy - pointer.y;
           const distance = Math.hypot(dx, dy);
-          const radius = 175;
+          const radius = 190;
           if (distance < radius) {
             const force = (radius - distance) / radius;
             const length = Math.max(distance, 1);
-            const push = 72 * force;
+            const push = 38 * force;
             tile.style.setProperty("--push-x", `${(dx / length) * push}px`);
             tile.style.setProperty("--push-y", `${(dy / length) * push}px`);
-            tile.style.boxShadow = "0 25px 65px rgba(112,91,210,.36), inset 0 1px rgba(255,255,255,.16)";
+            tile.style.boxShadow = "0 22px 58px rgba(112,91,210,.30), inset 0 1px rgba(255,255,255,.16)";
           } else {
             tile.style.setProperty("--push-x", "0px");
             tile.style.setProperty("--push-y", "0px");
@@ -256,18 +249,19 @@
       });
     }
 
-    stage.addEventListener("pointermove", (event) => {
+    window.addEventListener("pointermove", (event) => {
       pointer = { x: event.clientX, y: event.clientY };
       moveTilesAway();
-    });
-    stage.addEventListener("pointerleave", () => {
+    }, { passive: true });
+    window.addEventListener("pointerleave", () => {
       pointer = { x: -1000, y: -1000 };
       moveTilesAway();
     });
-    window.addEventListener("resize", () => {
+    window.addEventListener("blur", () => {
       pointer = { x: -1000, y: -1000 };
       moveTilesAway();
     });
+
     tiles.forEach((tile) => {
       const img = tile.querySelector("img");
       if (img) img.addEventListener("error", () => {
