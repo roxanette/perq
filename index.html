@@ -40,7 +40,7 @@
     }
     .stage {
       position: relative;
-      min-height: 100svh;
+      min-height: 1120px;
       display: grid;
       place-items: center;
       isolation: isolate;
@@ -114,8 +114,8 @@
     footer a { color: #b9b0d8; text-decoration: none; }
     footer a:hover { color: white; }
 
-    /* Nine separate app tiles: subtle idle motion and gentle pointer dodge */
-    .float-field { position: fixed; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }
+    /* Nine app tiles are anchored across the full page, not attached to the cursor. */
+    .float-field { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
     .app {
       --x: 50vw; --y: 50vh; --push-x: 0px; --push-y: 0px; --delay: 0ms; --duration: 7s;
       position: absolute; left: var(--x); top: var(--y);
@@ -127,9 +127,8 @@
       backdrop-filter: blur(12px);
       opacity: 1;
       animation: gentle-float var(--duration) ease-in-out var(--delay) infinite alternate;
-      transition: translate .48s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
-      pointer-events: auto; cursor: default;
-      will-change: translate;
+      pointer-events: none;
+      will-change: margin-top;
     }
     .app img { width: 35px; height: 35px; object-fit: contain; }
     .app svg { width: 42px; height: 42px; }
@@ -145,32 +144,32 @@
       from { margin-top: -5px; }
       to { margin-top: 5px; }
     }
-    /* Spread around the viewport, leaving the centre clear for the Perq message. */
-    .app:nth-child(1) { --x: 7vw; --y: 35vh; --delay: -1s; --duration: 7.2s; --brand: #1ed760; }
-    .app:nth-child(2) { --x: 93vw; --y: 35vh; --delay: -3s; --duration: 8s; --brand: #ff4545; }
-    .app:nth-child(3) { --x: 24vw; --y: 11vh; --delay: -2s; --duration: 7.8s; --brand: #1428a0; }
-    .app:nth-child(4) { --x: 76vw; --y: 11vh; --delay: -4s; --duration: 8.4s; --brand: #ff6b35; }
-    .app:nth-child(5) { --x: 7vw; --y: 72vh; --delay: -2.5s; --duration: 8.6s; --brand: #a78bfa; }
-    .app:nth-child(6) { --x: 93vw; --y: 72vh; --delay: -1.5s; --duration: 7.6s; --brand: #00a8e0; }
-    .app:nth-child(7) { --x: 50vw; --y: 7vh; --delay: -3.5s; --duration: 8.2s; --brand: #fff; }
-    .app:nth-child(8) { --x: 28vw; --y: 89vh; --delay: -5s; --duration: 7.9s; --brand: #fff; }
-    .app:nth-child(9) { --x: 72vw; --y: 89vh; --delay: -4.5s; --duration: 8.8s; --brand: #fff; }
+    /* Spread icons down the entire page in two balanced side columns. */
+    .app:nth-child(1) { --x: 6vw; --y: 20%; --delay: -1s; --duration: 9s; --brand: #1ed760; }
+    .app:nth-child(2) { --x: 94vw; --y: 20%; --delay: -3s; --duration: 10s; --brand: #ff4545; }
+    .app:nth-child(3) { --x: 6vw; --y: 42%; --delay: -2s; --duration: 9.5s; --brand: #1428a0; }
+    .app:nth-child(4) { --x: 94vw; --y: 42%; --delay: -4s; --duration: 10.5s; --brand: #ff6b35; }
+    .app:nth-child(5) { --x: 6vw; --y: 64%; --delay: -2.5s; --duration: 10s; --brand: #a78bfa; }
+    .app:nth-child(6) { --x: 94vw; --y: 64%; --delay: -1.5s; --duration: 9.2s; --brand: #00a8e0; }
+    .app:nth-child(7) { --x: 50vw; --y: 8%; --delay: -3.5s; --duration: 10.2s; --brand: #fff; }
+    .app:nth-child(8) { --x: 6vw; --y: 87%; --delay: -5s; --duration: 9.8s; --brand: #fff; }
+    .app:nth-child(9) { --x: 94vw; --y: 87%; --delay: -4.5s; --duration: 10.8s; --brand: #fff; }
     @media (max-width: 700px) {
-      .stage { padding: 78px 14px 38px; }
+      .stage { min-height: 1320px; padding: 78px 14px 38px; }
       .hero { padding: 30px 12px; }
-      .app { width: 52px; height: 52px; border-radius: 16px; }
-      .app img { width: 25px; height: 25px; }
-      .app svg { width: 31px; height: 31px; }
-      .app .fallback { font-size: 18px; }
-      .app:nth-child(1) { --x: 8vw; --y: 30vh; }
-      .app:nth-child(2) { --x: 92vw; --y: 30vh; }
-      .app:nth-child(3) { --x: 20vw; --y: 9vh; }
-      .app:nth-child(4) { --x: 80vw; --y: 9vh; }
-      .app:nth-child(5) { --x: 8vw; --y: 69vh; }
-      .app:nth-child(6) { --x: 92vw; --y: 69vh; }
-      .app:nth-child(7) { --x: 50vw; --y: 5vh; }
-      .app:nth-child(8) { --x: 27vw; --y: 91vh; }
-      .app:nth-child(9) { --x: 73vw; --y: 91vh; }
+      .app { width: 48px; height: 48px; border-radius: 15px; }
+      .app img { width: 23px; height: 23px; }
+      .app svg { width: 29px; height: 29px; }
+      .app .fallback { font-size: 17px; }
+      .app:nth-child(1) { --x: 7vw; --y: 18%; }
+      .app:nth-child(2) { --x: 93vw; --y: 18%; }
+      .app:nth-child(3) { --x: 7vw; --y: 37%; }
+      .app:nth-child(4) { --x: 93vw; --y: 37%; }
+      .app:nth-child(5) { --x: 7vw; --y: 57%; }
+      .app:nth-child(6) { --x: 93vw; --y: 57%; }
+      .app:nth-child(7) { --x: 50vw; --y: 7%; }
+      .app:nth-child(8) { --x: 7vw; --y: 82%; }
+      .app:nth-child(9) { --x: 93vw; --y: 82%; }
       .supported { margin-top: 38px; }
       .steps { margin-top: 38px; padding: 18px; }
     }
@@ -218,55 +217,11 @@
   </main>
 
   <script>
-    const tiles = [...document.querySelectorAll(".app")];
-    let pointer = { x: -1000, y: -1000 };
-    let frame = 0;
-
-    function moveTilesAway() {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        tiles.forEach((tile) => {
-          const rect = tile.getBoundingClientRect();
-          const cx = rect.left + rect.width / 2;
-          const cy = rect.top + rect.height / 2;
-          const dx = cx - pointer.x;
-          const dy = cy - pointer.y;
-          const distance = Math.hypot(dx, dy);
-          const radius = 190;
-          if (distance < radius) {
-            const force = (radius - distance) / radius;
-            const length = Math.max(distance, 1);
-            const push = 38 * force;
-            tile.style.setProperty("--push-x", `${(dx / length) * push}px`);
-            tile.style.setProperty("--push-y", `${(dy / length) * push}px`);
-            tile.style.boxShadow = "0 22px 58px rgba(112,91,210,.30), inset 0 1px rgba(255,255,255,.16)";
-          } else {
-            tile.style.setProperty("--push-x", "0px");
-            tile.style.setProperty("--push-y", "0px");
-            tile.style.boxShadow = "";
-          }
-        });
-      });
-    }
-
-    window.addEventListener("pointermove", (event) => {
-      pointer = { x: event.clientX, y: event.clientY };
-      moveTilesAway();
-    }, { passive: true });
-    window.addEventListener("pointerleave", () => {
-      pointer = { x: -1000, y: -1000 };
-      moveTilesAway();
-    });
-    window.addEventListener("blur", () => {
-      pointer = { x: -1000, y: -1000 };
-      moveTilesAway();
-    });
-
-    tiles.forEach((tile) => {
-      const img = tile.querySelector("img");
-      if (img) img.addEventListener("error", () => {
+    // Keep the nine icons anchored in their page positions; no cursor-following behaviour.
+    document.querySelectorAll(".app img").forEach((img) => {
+      img.addEventListener("error", () => {
         img.hidden = true;
-        const fallback = tile.querySelector(".fallback");
+        const fallback = img.parentElement.querySelector(".fallback");
         if (fallback) fallback.hidden = false;
       });
     });
