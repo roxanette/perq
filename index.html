@@ -128,7 +128,9 @@
       opacity: 1;
       animation: gentle-float var(--duration) ease-in-out var(--delay) infinite alternate;
       pointer-events: auto;
-      cursor: default;
+      cursor: pointer;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
       transition: translate 320ms cubic-bezier(.2,.75,.25,1);
       will-change: translate, margin-top;
     }
@@ -141,7 +143,8 @@
       font-weight: 600; letter-spacing: .04em; white-space: nowrap;
       opacity: 0; transition: opacity .2s ease;
     }
-    .app:hover::after { opacity: 1; }
+    .app:hover::after, .app:focus-visible::after { opacity: 1; }
+    .app:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 5px; }
     @keyframes gentle-float {
       from { margin-top: -5px; }
       to { margin-top: 5px; }
@@ -183,15 +186,15 @@
 <body>
   <main class="stage" id="stage">
     <div class="float-field" aria-label="Supported platforms">
-      <div class="app" data-name="Spotify" style="--brand:#1ed760"><img src="https://cdn.simpleicons.org/spotify/1ED760" alt="Spotify" /><span class="fallback" hidden>S</span></div>
-      <div class="app" data-name="YouTube" style="--brand:#ff4545"><img src="https://cdn.simpleicons.org/youtube/FF4545" alt="YouTube" /><span class="fallback" hidden>Y</span></div>
-      <div class="app" data-name="GitHub" style="--brand:#fff"><img src="https://cdn.simpleicons.org/github/FFFFFF" alt="GitHub" /><span class="fallback" hidden>GH</span></div>
-      <div class="app" data-name="Notion" style="--brand:#fff"><img src="https://cdn.simpleicons.org/notion/FFFFFF" alt="Notion" /><span class="fallback" hidden>N</span></div>
-      <div class="app" data-name="Figma" style="--brand:#a78bfa"><img src="https://cdn.simpleicons.org/figma/A78BFA" alt="Figma" /><span class="fallback" hidden>F</span></div>
-      <div class="app" data-name="Prime Video" style="--brand:#00a8e0"><svg viewBox="0 0 64 64" width="42" height="42" role="img" aria-label="Prime Video"><path d="M12 25.5c0-2.8 2.2-5 5-5h30c2.8 0 5 2.2 5 5v13c0 2.8-2.2 5-5 5H17c-2.8 0-5-2.2-5-5z" fill="#00A8E0"/><path d="m27 27 13 6.5L27 40z" fill="#07111f"/><path d="M13 49c12 7 28 7 39-1" fill="none" stroke="#00A8E0" stroke-width="3.5" stroke-linecap="round"/><path d="m46 44 7 3-5 6" fill="none" stroke="#00A8E0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="app" data-name="Apple" style="--brand:#fff"><img src="https://cdn.simpleicons.org/apple/FFFFFF" alt="Apple" /><span class="fallback" hidden>A</span></div>
-      <div class="app" data-name="Samsung" style="--brand:#1428a0"><img src="https://cdn.simpleicons.org/samsung/4D6DE3" alt="Samsung" /><span class="fallback" hidden>S</span></div>
-      <div class="app" data-name="UNiDAYS" style="--brand:#ff6b35"><span class="fallback">U</span></div>
+      <a class="app" data-name="Spotify" href="https://www.spotify.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Spotify" style="--brand:#1ed760"><img src="https://cdn.simpleicons.org/spotify/1ED760" alt="Spotify" /><span class="fallback" hidden>S</span></a>
+      <a class="app" data-name="YouTube" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="Open YouTube" style="--brand:#ff4545"><img src="https://cdn.simpleicons.org/youtube/FF4545" alt="YouTube" /><span class="fallback" hidden>Y</span></a>
+      <a class="app" data-name="GitHub" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub" style="--brand:#fff"><img src="https://cdn.simpleicons.org/github/FFFFFF" alt="GitHub" /><span class="fallback" hidden>GH</span></a>
+      <a class="app" data-name="Notion" href="https://www.notion.so/" target="_blank" rel="noopener noreferrer" aria-label="Open Notion" style="--brand:#fff"><img src="https://cdn.simpleicons.org/notion/FFFFFF" alt="Notion" /><span class="fallback" hidden>N</span></a>
+      <a class="app" data-name="Figma" href="https://www.figma.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Figma" style="--brand:#a78bfa"><img src="https://cdn.simpleicons.org/figma/A78BFA" alt="Figma" /><span class="fallback" hidden>F</span></a>
+      <a class="app" data-name="Prime Video" href="https://www.primevideo.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Prime Video" style="--brand:#00a8e0"><svg viewBox="0 0 64 64" width="42" height="42" role="img" aria-label="Prime Video"><path d="M12 25.5c0-2.8 2.2-5 5-5h30c2.8 0 5 2.2 5 5v13c0 2.8-2.2 5-5 5H17c-2.8 0-5-2.2-5-5z" fill="#00A8E0"/><path d="m27 27 13 6.5L27 40z" fill="#07111f"/><path d="M13 49c12 7 28 7 39-1" fill="none" stroke="#00A8E0" stroke-width="3.5" stroke-linecap="round"/><path d="m46 44 7 3-5 6" fill="none" stroke="#00A8E0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="app" data-name="Apple" href="https://www.apple.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Apple" style="--brand:#fff"><img src="https://cdn.simpleicons.org/apple/FFFFFF" alt="Apple" /><span class="fallback" hidden>A</span></a>
+      <a class="app" data-name="Samsung" href="https://www.samsung.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Samsung" style="--brand:#1428a0"><img src="https://cdn.simpleicons.org/samsung/4D6DE3" alt="Samsung" /><span class="fallback" hidden>S</span></a>
+      <a class="app" data-name="UNiDAYS" href="https://www.myunidays.com/" target="_blank" rel="noopener noreferrer" aria-label="Open UNiDAYS" style="--brand:#ff6b35"><span class="fallback">U</span></a>
     </div>
 
     <section class="hero">
