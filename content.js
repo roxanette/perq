@@ -1,6 +1,7 @@
+
 (function () {
   const REMOTE_CONFIG_URL = "https://raw.githubusercontent.com/roxanette/perq/main/perks.json";
-  const CLAIM_GRACE_MS = 15 * 60 * 1000; // 15 mins grace window while completing signup
+  const CLAIM_GRACE_MS = 15 * 60 * 1000;
   let lastUrl = window.location.href;
 
   const FALLBACK_CONFIG = {
@@ -9,7 +10,12 @@
         id: "video",
         label: "Streaming",
         matches: ["youtube", "primevideo", "netflix", "hotstar", "jiocinema"],
-        theme: { bg: "#121011", surface: "#1b1718", accent: "#ef4444", accentText: "#ffffff" },
+        theme: {
+          bg: "#121011",
+          surface: "#1b1718",
+          accent: "#ef4444",
+          accentText: "#ffffff"
+        },
         offers: [
           {
             match: "youtube",
@@ -56,7 +62,12 @@
         id: "music",
         label: "Music",
         matches: ["spotify", "jiosaavn", "gaana", "wynk", "audible"],
-        theme: { bg: "#0f1411", surface: "#17201a", accent: "#22c55e", accentText: "#07130b" },
+        theme: {
+          bg: "#0f1411",
+          surface: "#17201a",
+          accent: "#22c55e",
+          accentText: "#07130b"
+        },
         offers: [
           {
             match: "spotify",
@@ -103,7 +114,12 @@
         id: "devtools",
         label: "Study & Dev Tools",
         matches: ["github", "notion", "figma", "jetbrains", "canva"],
-        theme: { bg: "#101318", surface: "#181d26", accent: "#38bdf8", accentText: "#07121c" },
+        theme: {
+          bg: "#101318",
+          surface: "#181d26",
+          accent: "#38bdf8",
+          accentText: "#07121c"
+        },
         offers: [
           {
             match: "github",
@@ -150,7 +166,12 @@
         id: "lifestyle",
         label: "Tech & Lifestyle",
         matches: ["apple", "samsung", "myunidays", "studentbeans", "lenovo"],
-        theme: { bg: "#111317", surface: "#191c22", accent: "#a5b4fc", accentText: "#0b0d17" },
+        theme: {
+          bg: "#111317",
+          surface: "#191c22",
+          accent: "#a5b4fc",
+          accentText: "#0b0d17"
+        },
         offers: [
           {
             match: "apple",
@@ -198,6 +219,7 @@
 
   function ensureFontLoaded() {
     if (!document.head || document.getElementById("perq-space-grotesk-font")) return;
+
     const link = document.createElement("link");
     link.id = "perq-space-grotesk-font";
     link.rel = "stylesheet";
@@ -211,6 +233,7 @@
 
   function isCheckoutOrClaimPage(url) {
     const u = url.toLowerCase();
+
     return (
       u.includes("/premium/student") ||
       u.includes("/student") ||
@@ -230,12 +253,15 @@
       if (document.querySelector("ytd-topbar-logo-renderer[is-premium]")) return true;
       if (pageText.includes("manage membership") || pageText.includes("student membership")) return true;
     }
+
     if (h.includes("spotify")) {
       if (pageText.includes("premium student") && pageText.includes("your plan")) return true;
     }
+
     if (h.includes("github")) {
       if (document.querySelector('span.Label--purple, [data-target="user-profile-frame.proBadge"]')) return true;
     }
+
     return false;
   }
 
@@ -245,7 +271,11 @@
         if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
           chrome.storage.local.get(["perqSitePrefs"], (res) => {
             const prefs = (res && res.perqSitePrefs) || {};
-            resolve(prefs[siteKey] || { claimed: false, pendingCheck: false, claimClickedAt: 0 });
+            resolve(prefs[siteKey] || {
+              claimed: false,
+              pendingCheck: false,
+              claimClickedAt: 0
+            });
           });
         } else {
           resolve({ claimed: false, pendingCheck: false, claimClickedAt: 0 });
@@ -279,8 +309,11 @@
       const response = await fetch(`${REMOTE_CONFIG_URL}?t=${Math.floor(Date.now() / 60000)}`, {
         cache: "no-store"
       });
+
       if (!response.ok) throw new Error("Fetch failed");
+
       const remoteData = await response.json();
+
       if (
         remoteData &&
         Array.isArray(remoteData.categories) &&
@@ -292,6 +325,7 @@
     } catch (e) {
       // Fallback to local config
     }
+
     return FALLBACK_CONFIG;
   }
 
@@ -299,8 +333,6 @@
     const host = String(hostname || "").toLowerCase().replace(/^www\./, "");
     const categories = config.categories || FALLBACK_CONFIG.categories;
 
-    // The config stores short platform keys (for example "notion" and
-    // "primevideo"), not full domain names. Match those keys in the hostname.
     const matchesHost = (value) => {
       const key = String(value || "").toLowerCase().trim();
       return Boolean(key) && host.includes(key);
@@ -315,6 +347,7 @@
     }
 
     const primaryIndex = matchedCat.offers.findIndex((offer) => matchesHost(offer.match));
+
     if (primaryIndex < 0) return null;
 
     return { category: matchedCat, activeIndex: primaryIndex };
@@ -328,24 +361,22 @@
     const hostname = window.location.hostname;
     const siteKey = getSiteKey(hostname);
 
-    // 1. Never clutter the student signup / SheerID / checkout page itself
     if (isCheckoutOrClaimPage(currentUrl)) return;
 
     const state = await getSiteState(siteKey);
     if (state.claimed) return;
 
-    // 2. Auto-detect if user now has an active student subscription
     if (detectActiveSubscription(hostname)) {
       await saveSiteState(siteKey, { claimed: true, pendingCheck: false });
       return;
     }
 
-    // 3. If user just clicked "Claim student offer", stay hidden during their signup session
     if (state.pendingCheck && Date.now() - (state.claimClickedAt || 0) < CLAIM_GRACE_MS) {
       return;
     }
 
     const config = await loadConfig();
+
     if (!document.body || document.getElementById("perq-floating-banner")) return;
 
     ensureFontLoaded();
@@ -363,13 +394,33 @@
     let isMinimized = false;
     let isFollowUpMode = Boolean(state.pendingCheck);
 
+    // Platform-specific brand colours
     const baseTheme = category.theme || {};
+
+    const platformThemes = {
+      notion: {
+        accent: "#FFFFFF",
+        accentText: "#111111"
+      },
+      figma: {
+        accent: "#A259FF",
+        accentText: "#FFFFFF"
+      },
+      myunidays: {
+        accent: "#5B2C83",
+        accentText: "#FFFFFF"
+      }
+    };
+
+    const platformTheme =
+      platformThemes[String(primaryOffer.match || "").toLowerCase()] || {};
+
     const t = {
       bg: baseTheme.bg || "#111318",
       surface: baseTheme.surface || "#181c24",
       border: "rgba(255, 255, 255, 0.11)",
-      accent: baseTheme.border || baseTheme.accent || "#38bdf8",
-      accentText: baseTheme.accentText || "#07121c",
+      accent: platformTheme.accent || baseTheme.border || baseTheme.accent || "#38bdf8",
+      accentText: platformTheme.accentText || baseTheme.accentText || "#07121c",
       muted: "#a1a8b3",
       text: "#f4f4f6"
     };
@@ -404,14 +455,15 @@
             <span style="font-weight:700; color:${t.accent};">${primaryOffer.savings || ""}</span>
           </button>
         `;
+
         document.getElementById("perq-reopen-pill").onclick = () => {
           isMinimized = false;
           drawCard();
         };
+
         return;
       }
 
-      // Follow-up check-in card on subsequent visits after clicking Claim
       if (isFollowUpMode) {
         banner.innerHTML = `
           <div style="
@@ -436,6 +488,7 @@
                 <span style="font-weight:700; font-size:16px; letter-spacing:-0.02em; color:${t.text};">Perq</span>
                 <span style="font-weight:400; font-size:13px; color:${t.muted};">· Quick check-in</span>
               </div>
+
               <button type="button" id="perq-close-btn" aria-label="Minimize" style="
                 background:none;
                 border:none;
@@ -500,6 +553,7 @@
           await saveSiteState(siteKey, { pendingCheck: false, claimClickedAt: 0 });
           drawCard();
         };
+
         return;
       }
 
@@ -509,6 +563,7 @@
       const altListHtml = similarOffers
         .map((item, idx) => {
           const active = item.brand === selectedOffer.brand;
+
           return `
             <button type="button" data-sim-idx="${idx}" class="perq-alt-row" style="
               width: 100%;
@@ -559,6 +614,7 @@
               <span style="font-weight:700; font-size:16px; letter-spacing:-0.02em; color:${t.text};">Perq</span>
               <span style="font-weight:400; font-size:13px; color:${t.muted};">· ${category.label}</span>
             </div>
+
             <button type="button" id="perq-close-btn" aria-label="Minimize" title="Minimize" style="
               background:none;
               border:none;
@@ -643,6 +699,7 @@
               <div style="font-weight:600; font-size:13px; margin-bottom:8px; color:${t.text};">
                 Proof: <span style="font-weight:400; color:${t.muted};">${selectedOffer.proof || "College ID"}</span>
               </div>
+
               <div style="color:${t.muted}; font-weight:400;">
                 ${stepsList.join("<br/>")}
               </div>
@@ -657,6 +714,7 @@
             ">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
                 <span style="font-weight:600; font-size:13px; color:${t.text};">Other ${category.label} options</span>
+
                 <button type="button" id="perq-reset-main" style="
                   background:none;
                   border:none;
@@ -667,6 +725,7 @@
                   cursor:pointer;
                 ">Reset to ${primaryOffer.brand.split(" ")[0]}</button>
               </div>
+
               <div style="display:flex; flex-direction:column; gap:8px;">
                 ${altListHtml}
               </div>
@@ -675,9 +734,9 @@
         </div>
       `;
 
-      // Hide immediately when Claim is clicked & mark pending check for future visits
       document.getElementById("perq-claim-link").onclick = async () => {
         banner.remove();
+
         await saveSiteState(siteKey, {
           pendingCheck: true,
           claimClickedAt: Date.now()
@@ -687,6 +746,7 @@
       banner.querySelectorAll(".perq-alt-row").forEach((btn) => {
         btn.onclick = () => {
           const picked = similarOffers[Number(btn.getAttribute("data-sim-idx"))];
+
           if (picked) {
             selectedOffer = picked;
             drawCard();
@@ -695,6 +755,7 @@
       });
 
       const resetBtn = document.getElementById("perq-reset-main");
+
       if (resetBtn) {
         resetBtn.onclick = () => {
           selectedOffer = primaryOffer;
@@ -709,15 +770,20 @@
 
       document.getElementById("perq-toggle-steps").onclick = () => {
         showSteps = !showSteps;
+
         if (showSteps) showAlternatives = false;
+
         drawCard();
       };
 
       const altsBtn = document.getElementById("perq-toggle-alts");
+
       if (altsBtn) {
         altsBtn.onclick = () => {
           showAlternatives = !showAlternatives;
+
           if (showAlternatives) showSteps = false;
+
           drawCard();
         };
       }
@@ -740,8 +806,10 @@
   setInterval(() => {
     if (window.location.href !== lastUrl) {
       lastUrl = window.location.href;
+
       const existing = document.getElementById("perq-floating-banner");
       if (existing) existing.remove();
+
       renderBanner();
     }
   }, 1500);
