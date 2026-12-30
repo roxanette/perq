@@ -115,20 +115,20 @@
     footer a:hover { color: white; }
 
     /* Floating app tiles */
-    .float-field { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+    .float-field { position: fixed; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }
     .app {
       --x: 50vw; --y: 50vh; --dx: 0px; --dy: 0px; --delay: 0ms; --duration: 7s;
       position: absolute; left: var(--x); top: var(--y);
+      translate: calc(-50% + var(--push-x, 0px)) calc(-50% + var(--push-y, 0px));
       width: 76px; height: 76px; display: grid; place-items: center;
       border: 1px solid rgba(255,255,255,.15); border-radius: 23px;
       background: linear-gradient(145deg, rgba(38,40,55,.94), rgba(15,17,25,.88));
       box-shadow: 0 18px 55px rgba(0,0,0,.42), inset 0 1px rgba(255,255,255,.12);
       backdrop-filter: blur(12px);
-      opacity: 0; transform: translate(-50%,-50%) scale(.12) translateZ(0);
-      animation: pop-float 1.15s cubic-bezier(.16,1.2,.3,1) var(--delay) forwards,
-                 drift var(--duration) ease-in-out calc(var(--delay) + 1.15s) infinite alternate;
-      transition: left .42s cubic-bezier(.2,.8,.2,1), top .42s cubic-bezier(.2,.8,.2,1),
-                  transform .42s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
+      opacity: 0; transform: scale(.08) rotate(-22deg);
+      animation: pop-in 1.45s cubic-bezier(.16,1.25,.3,1) var(--delay) both,
+                 drift var(--duration) ease-in-out calc(var(--delay) + 1.45s) infinite alternate;
+      transition: translate .42s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
       pointer-events: auto; cursor: default; will-change: left, top, transform;
     }
     .app img { width: 35px; height: 35px; object-fit: contain; }
@@ -140,38 +140,41 @@
       opacity: 0; transition: opacity .2s ease;
     }
     .app:hover::after { opacity: 1; }
-    @keyframes pop-float {
-      0% { opacity: 0; transform: translate(-50%,-50%) scale(.12) rotate(-18deg); filter: blur(8px); }
-      68% { opacity: 1; transform: translate(-50%,-50%) scale(1.16) rotate(5deg); filter: blur(0); }
-      100% { opacity: 1; transform: translate(-50%,-50%) scale(1) rotate(0); filter: blur(0); }
+    @keyframes pop-in {
+      0% { opacity: 0; transform: scale(.08) rotate(-22deg); filter: blur(10px); }
+      48% { opacity: 1; transform: scale(1.28) rotate(7deg); filter: blur(0); }
+      72% { opacity: 1; transform: scale(.92) rotate(-3deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0); filter: blur(0); }
     }
     @keyframes drift {
       from { margin-top: -11px; }
       to { margin-top: 13px; }
     }
-    /* Nine supported platforms, arranged around the hero so they appear in the first viewport. */
-    .app:nth-child(1) { --x: 8%; --y: 43%; --delay: 100ms; --duration: 6.8s; --brand: #1ed760; }
-    .app:nth-child(2) { --x: 92%; --y: 43%; --delay: 220ms; --duration: 7.4s; --brand: #ff4545; }
-    .app:nth-child(3) { --x: 12%; --y: 72%; --delay: 340ms; --duration: 8s; --brand: #fff; }
-    .app:nth-child(4) { --x: 88%; --y: 72%; --delay: 460ms; --duration: 7s; --brand: #fff; }
-    .app:nth-child(5) { --x: 31%; --y: 88%; --delay: 580ms; --duration: 8.4s; --brand: #a78bfa; }
-    .app:nth-child(6) { --x: 69%; --y: 88%; --delay: 700ms; --duration: 7.6s; --brand: #00a8e0; }
-    .app:nth-child(7) { --x: 50%; --y: 7%; --delay: 820ms; --duration: 8.2s; --brand: #fff; }
-    .app:nth-child(8) { --x: 20%; --y: 17%; --delay: 940ms; --duration: 7.8s; --brand: #1428a0; }
-    .app:nth-child(9) { --x: 80%; --y: 17%; --delay: 1060ms; --duration: 8.6s; --brand: #ff6b35; }
+    /* All nine supported platforms stay within the opening viewport. */
+    .app:nth-child(1) { --x: 8vw; --y: 38vh; --delay: 80ms; --duration: 6.8s; --brand: #1ed760; }
+    .app:nth-child(2) { --x: 92vw; --y: 38vh; --delay: 170ms; --duration: 7.4s; --brand: #ff4545; }
+    .app:nth-child(3) { --x: 22vw; --y: 17vh; --delay: 260ms; --duration: 8s; --brand: #1428a0; }
+    .app:nth-child(4) { --x: 78vw; --y: 17vh; --delay: 350ms; --duration: 7s; --brand: #ff6b35; }
+    .app:nth-child(5) { --x: 13vw; --y: 75vh; --delay: 440ms; --duration: 8.4s; --brand: #a78bfa; }
+    .app:nth-child(6) { --x: 87vw; --y: 75vh; --delay: 530ms; --duration: 7.6s; --brand: #00a8e0; }
+    .app:nth-child(7) { --x: 50vw; --y: 8vh; --delay: 620ms; --duration: 8.2s; --brand: #fff; }
+    .app:nth-child(8) { --x: 27vw; --y: 88vh; --delay: 710ms; --duration: 7.8s; --brand: #fff; }
+    .app:nth-child(9) { --x: 73vw; --y: 88vh; --delay: 800ms; --duration: 8.6s; --brand: #fff; }
     @media (max-width: 700px) {
       .stage { padding: 78px 14px 38px; }
       .hero { padding: 30px 12px; }
       .app { width: 54px; height: 54px; border-radius: 17px; }
       .app img { width: 26px; height: 26px; }
       .app .fallback { font-size: 19px; }
-      .app:nth-child(1) { --x: 8%; --y: 34%; }
-      .app:nth-child(2) { --x: 92%; --y: 34%; }
-      .app:nth-child(3) { --x: 8%; --y: 59%; }
-      .app:nth-child(4) { --x: 92%; --y: 59%; }
-      .app:nth-child(5) { --x: 17%; --y: 86%; }
-      .app:nth-child(6) { --x: 83%; --y: 86%; }
-      .app:nth-child(7) { --x: 50%; --y: 7%; }
+      .app:nth-child(1) { --x: 9vw; --y: 34vh; }
+      .app:nth-child(2) { --x: 91vw; --y: 34vh; }
+      .app:nth-child(3) { --x: 15vw; --y: 15vh; }
+      .app:nth-child(4) { --x: 85vw; --y: 15vh; }
+      .app:nth-child(5) { --x: 9vw; --y: 70vh; }
+      .app:nth-child(6) { --x: 91vw; --y: 70vh; }
+      .app:nth-child(7) { --x: 50vw; --y: 7vh; }
+      .app:nth-child(8) { --x: 30vw; --y: 88vh; }
+      .app:nth-child(9) { --x: 70vw; --y: 88vh; }
       .supported { margin-top: 38px; }
       .steps { margin-top: 38px; padding: 18px; }
     }
@@ -189,8 +192,10 @@
       <div class="app" data-name="Samsung" style="--brand:#1428a0"><img src="https://cdn.simpleicons.org/samsung/4D6DE3" alt="Samsung" /><span class="fallback" hidden>S</span></div>
       <div class="app" data-name="UNiDAYS" style="--brand:#ff6b35"><span class="fallback">U</span></div>
       <div class="app" data-name="Figma" style="--brand:#a78bfa"><img src="https://cdn.simpleicons.org/figma/A78BFA" alt="Figma" /><span class="fallback" hidden>F</span></div>
-      <div class="app" data-name="Prime Video" style="--brand:#00a8e0"><img src="https://cdn.simpleicons.org/primevideo/00A8E0" alt="Prime Video" /><span class="fallback" hidden>PV</span></div>
+      <div class="app" data-name="Prime Video" style="--brand:#00a8e0"><svg viewBox="0 0 64 64" width="42" height="42" role="img" aria-label="Prime Video"><path d="M12 25.5c0-2.8 2.2-5 5-5h30c2.8 0 5 2.2 5 5v13c0 2.8-2.2 5-5 5H17c-2.8 0-5-2.2-5-5z" fill="#00A8E0"/><path d="m27 27 13 6.5L27 40z" fill="#07111f"/><path d="M13 49c12 7 28 7 39-1" fill="none" stroke="#00A8E0" stroke-width="3.5" stroke-linecap="round"/><path d="m46 44 7 3-5 6" fill="none" stroke="#00A8E0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="app" data-name="Apple" style="--brand:#fff"><img src="https://cdn.simpleicons.org/apple/FFFFFF" alt="Apple" /><span class="fallback" hidden>A</span></div>
+      <div class="app" data-name="GitHub" style="--brand:#fff"><img src="https://cdn.simpleicons.org/github/FFFFFF" alt="GitHub" /><span class="fallback" hidden>GH</span></div>
+      <div class="app" data-name="Notion" style="--brand:#fff"><img src="https://cdn.simpleicons.org/notion/FFFFFF" alt="Notion" /><span class="fallback" hidden>N</span></div>
     </div>
 
     <section class="hero">
@@ -218,41 +223,39 @@
   </main>
 
   <script>
-    // Let each app tile gently move away from the pointer without leaving the screen.
+    // Tiles burst into view, then gently dodge the pointer and return to their resting spots.
     const tiles = [...document.querySelectorAll(".app")];
     const stage = document.querySelector("#stage");
     let pointer = { x: -1000, y: -1000 };
+    let frame = 0;
 
     function moveTilesAway() {
-      const bounds = stage.getBoundingClientRect();
-      tiles.forEach((tile) => {
-        const rect = tile.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const dx = cx - pointer.x;
-        const dy = cy - pointer.y;
-        const distance = Math.hypot(dx, dy);
-        const radius = 145;
-        if (distance < radius) {
-          const force = (radius - distance) / radius;
-          const length = Math.max(distance, 1);
-          const push = 54 * force;
-          const baseX = parseFloat(getComputedStyle(tile).getPropertyValue("--x"));
-          const baseY = parseFloat(getComputedStyle(tile).getPropertyValue("--y"));
-          const targetX = Math.min(bounds.width - 42, Math.max(42, (baseX / 100) * bounds.width + (dx / length) * push));
-          const targetY = Math.min(bounds.height - 42, Math.max(42, (baseY / 100) * bounds.height + (dy / length) * push));
-          tile.style.left = `${targetX}px`;
-          tile.style.top = `${targetY}px`;
-          tile.style.transform = "translate(-50%,-50%) scale(1.08)";
-          tile.style.boxShadow = "0 25px 65px rgba(112,91,210,.32), inset 0 1px rgba(255,255,255,.16)";
-        } else {
-          tile.style.left = "";
-          tile.style.top = "";
-          tile.style.transform = "";
-          tile.style.boxShadow = "";
-        }
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        tiles.forEach((tile) => {
+          const rect = tile.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const dx = cx - pointer.x;
+          const dy = cy - pointer.y;
+          const distance = Math.hypot(dx, dy);
+          const radius = 175;
+          if (distance < radius) {
+            const force = (radius - distance) / radius;
+            const length = Math.max(distance, 1);
+            const push = 72 * force;
+            tile.style.setProperty("--push-x", `${(dx / length) * push}px`);
+            tile.style.setProperty("--push-y", `${(dy / length) * push}px`);
+            tile.style.boxShadow = "0 25px 65px rgba(112,91,210,.36), inset 0 1px rgba(255,255,255,.16)";
+          } else {
+            tile.style.setProperty("--push-x", "0px");
+            tile.style.setProperty("--push-y", "0px");
+            tile.style.boxShadow = "";
+          }
+        });
       });
     }
+
     stage.addEventListener("pointermove", (event) => {
       pointer = { x: event.clientX, y: event.clientY };
       moveTilesAway();
@@ -269,7 +272,8 @@
       const img = tile.querySelector("img");
       if (img) img.addEventListener("error", () => {
         img.hidden = true;
-        tile.querySelector(".fallback").hidden = false;
+        const fallback = tile.querySelector(".fallback");
+        if (fallback) fallback.hidden = false;
       });
     });
   </script>
