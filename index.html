@@ -118,7 +118,7 @@
     .float-field { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
     .app {
       --x: 50vw; --y: 50vh; --push-x: 0px; --push-y: 0px; --delay: 0ms; --duration: 7s;
-      position: absolute; left: var(--x); top: var(--y);
+      position: absolute; left: var(--x); top: var(--y); z-index: 4;
       translate: calc(-50% + var(--push-x)) calc(-50% + var(--push-y));
       width: 76px; height: 76px; display: grid; place-items: center;
       border: 1px solid rgba(255,255,255,.15); border-radius: 23px;
