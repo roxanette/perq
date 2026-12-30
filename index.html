@@ -146,16 +146,16 @@
       from { margin-top: -5px; }
       to { margin-top: 5px; }
     }
-    /* Spread icons down the entire page in two balanced side columns. */
-    .app:nth-child(1) { --x: 6vw; --y: 20%; --delay: -1s; --duration: 9s; --brand: #1ed760; }
-    .app:nth-child(2) { --x: 94vw; --y: 20%; --delay: -3s; --duration: 10s; --brand: #ff4545; }
-    .app:nth-child(3) { --x: 6vw; --y: 42%; --delay: -2s; --duration: 9.5s; --brand: #1428a0; }
-    .app:nth-child(4) { --x: 94vw; --y: 42%; --delay: -4s; --duration: 10.5s; --brand: #ff6b35; }
-    .app:nth-child(5) { --x: 6vw; --y: 64%; --delay: -2.5s; --duration: 10s; --brand: #a78bfa; }
-    .app:nth-child(6) { --x: 94vw; --y: 64%; --delay: -1.5s; --duration: 9.2s; --brand: #00a8e0; }
+    /* Slightly inset, alternating positions create a gentle zigzag down the page. */
+    .app:nth-child(1) { --x: 17vw; --y: 19%; --delay: -1s; --duration: 9s; --brand: #1ed760; }
+    .app:nth-child(2) { --x: 83vw; --y: 24%; --delay: -3s; --duration: 10s; --brand: #ff4545; }
+    .app:nth-child(3) { --x: 25vw; --y: 39%; --delay: -2s; --duration: 9.5s; --brand: #1428a0; }
+    .app:nth-child(4) { --x: 75vw; --y: 45%; --delay: -4s; --duration: 10.5s; --brand: #ff6b35; }
+    .app:nth-child(5) { --x: 18vw; --y: 63%; --delay: -2.5s; --duration: 10s; --brand: #a78bfa; }
+    .app:nth-child(6) { --x: 82vw; --y: 69%; --delay: -1.5s; --duration: 9.2s; --brand: #00a8e0; }
     .app:nth-child(7) { --x: 50vw; --y: 8%; --delay: -3.5s; --duration: 10.2s; --brand: #fff; }
-    .app:nth-child(8) { --x: 6vw; --y: 87%; --delay: -5s; --duration: 9.8s; --brand: #fff; }
-    .app:nth-child(9) { --x: 94vw; --y: 87%; --delay: -4.5s; --duration: 10.8s; --brand: #fff; }
+    .app:nth-child(8) { --x: 27vw; --y: 87%; --delay: -5s; --duration: 9.8s; --brand: #fff; }
+    .app:nth-child(9) { --x: 73vw; --y: 92%; --delay: -4.5s; --duration: 10.8s; --brand: #fff; }
     @media (max-width: 700px) {
       .stage { min-height: 1320px; padding: 78px 14px 38px; }
       .hero { padding: 30px 12px; }
@@ -163,15 +163,15 @@
       .app img { width: 23px; height: 23px; }
       .app svg { width: 29px; height: 29px; }
       .app .fallback { font-size: 17px; }
-      .app:nth-child(1) { --x: 7vw; --y: 18%; }
-      .app:nth-child(2) { --x: 93vw; --y: 18%; }
-      .app:nth-child(3) { --x: 7vw; --y: 37%; }
-      .app:nth-child(4) { --x: 93vw; --y: 37%; }
-      .app:nth-child(5) { --x: 7vw; --y: 57%; }
-      .app:nth-child(6) { --x: 93vw; --y: 57%; }
+      .app:nth-child(1) { --x: 13vw; --y: 17%; }
+      .app:nth-child(2) { --x: 87vw; --y: 24%; }
+      .app:nth-child(3) { --x: 19vw; --y: 37%; }
+      .app:nth-child(4) { --x: 81vw; --y: 44%; }
+      .app:nth-child(5) { --x: 13vw; --y: 58%; }
+      .app:nth-child(6) { --x: 87vw; --y: 65%; }
       .app:nth-child(7) { --x: 50vw; --y: 7%; }
-      .app:nth-child(8) { --x: 7vw; --y: 82%; }
-      .app:nth-child(9) { --x: 93vw; --y: 82%; }
+      .app:nth-child(8) { --x: 20vw; --y: 82%; }
+      .app:nth-child(9) { --x: 80vw; --y: 88%; }
       .supported { margin-top: 38px; }
       .steps { margin-top: 38px; padding: 18px; }
     }
