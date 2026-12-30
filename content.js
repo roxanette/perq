@@ -1,7 +1,5 @@
-
 (function () {
   const REMOTE_CONFIG_URL = "https://raw.githubusercontent.com/roxanette/perq/main/perks.json";
-  const CLAIM_GRACE_MS = 15 * 60 * 1000;
   let lastUrl = window.location.href;
 
   const FALLBACK_CONFIG = {
@@ -10,12 +8,7 @@
         id: "video",
         label: "Streaming",
         matches: ["youtube", "primevideo", "netflix", "hotstar", "jiocinema"],
-        theme: {
-          bg: "#121011",
-          surface: "#1b1718",
-          accent: "#ef4444",
-          accentText: "#ffffff"
-        },
+        theme: { bg: "#121011", surface: "#1b1718", accent: "#ef4444", accentText: "#ffffff" },
         offers: [
           {
             match: "youtube",
@@ -62,12 +55,7 @@
         id: "music",
         label: "Music",
         matches: ["spotify", "jiosaavn", "gaana", "wynk", "audible"],
-        theme: {
-          bg: "#0f1411",
-          surface: "#17201a",
-          accent: "#22c55e",
-          accentText: "#07130b"
-        },
+        theme: { bg: "#0f1411", surface: "#17201a", accent: "#22c55e", accentText: "#07130b" },
         offers: [
           {
             match: "spotify",
@@ -114,12 +102,7 @@
         id: "devtools",
         label: "Study & Dev Tools",
         matches: ["github", "notion", "figma", "jetbrains", "canva"],
-        theme: {
-          bg: "#101318",
-          surface: "#181d26",
-          accent: "#38bdf8",
-          accentText: "#07121c"
-        },
+        theme: { bg: "#101318", surface: "#181d26", accent: "#38bdf8", accentText: "#07121c" },
         offers: [
           {
             match: "github",
@@ -166,12 +149,7 @@
         id: "lifestyle",
         label: "Tech & Lifestyle",
         matches: ["apple", "samsung", "myunidays", "studentbeans", "lenovo"],
-        theme: {
-          bg: "#111317",
-          surface: "#191c22",
-          accent: "#a5b4fc",
-          accentText: "#0b0d17"
-        },
+        theme: { bg: "#111317", surface: "#191c22", accent: "#a5b4fc", accentText: "#0b0d17" },
         offers: [
           {
             match: "apple",
@@ -219,7 +197,6 @@
 
   function ensureFontLoaded() {
     if (!document.head || document.getElementById("perq-space-grotesk-font")) return;
-
     const link = document.createElement("link");
     link.id = "perq-space-grotesk-font";
     link.rel = "stylesheet";
@@ -233,7 +210,6 @@
 
   function isCheckoutOrClaimPage(url) {
     const u = url.toLowerCase();
-
     return (
       u.includes("/premium/student") ||
       u.includes("/student") ||
@@ -278,10 +254,18 @@
             });
           });
         } else {
-          resolve({ claimed: false, pendingCheck: false, claimClickedAt: 0 });
+          resolve({
+            claimed: false,
+            pendingCheck: false,
+            claimClickedAt: 0
+          });
         }
       } catch (e) {
-        resolve({ claimed: false, pendingCheck: false, claimClickedAt: 0 });
+        resolve({
+          claimed: false,
+          pendingCheck: false,
+          claimClickedAt: 0
+        });
       }
     });
   }
@@ -292,7 +276,10 @@
         if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
           chrome.storage.local.get(["perqSitePrefs"], (res) => {
             const prefs = (res && res.perqSitePrefs) || {};
-            prefs[siteKey] = { ...(prefs[siteKey] || {}), ...patch };
+            prefs[siteKey] = {
+              ...(prefs[siteKey] || {}),
+              ...patch
+            };
             chrome.storage.local.set({ perqSitePrefs: prefs }, resolve);
           });
         } else {
@@ -330,27 +317,23 @@
   }
 
   function resolveCategory(config, hostname) {
-    const host = String(hostname || "").toLowerCase().replace(/^www\./, "");
     const categories = config.categories || FALLBACK_CONFIG.categories;
 
-    const matchesHost = (value) => {
-      const key = String(value || "").toLowerCase().trim();
-      return Boolean(key) && host.includes(key);
-    };
+    const matchedCat =
+      categories.find((cat) =>
+        Array.isArray(cat.matches) &&
+        cat.matches.some((m) => hostname.includes(m))
+      ) || categories[0];
 
-    const matchedCat = categories.find(
-      (cat) => Array.isArray(cat.matches) && cat.matches.some(matchesHost)
+    const primaryIndex = Math.max(
+      0,
+      matchedCat.offers.findIndex((o) => hostname.includes(o.match))
     );
 
-    if (!matchedCat || !Array.isArray(matchedCat.offers) || matchedCat.offers.length === 0) {
-      return null;
-    }
-
-    const primaryIndex = matchedCat.offers.findIndex((offer) => matchesHost(offer.match));
-
-    if (primaryIndex < 0) return null;
-
-    return { category: matchedCat, activeIndex: primaryIndex };
+    return {
+      category: matchedCat,
+      activeIndex: primaryIndex
+    };
   }
 
   async function renderBanner() {
@@ -361,17 +344,32 @@
     const hostname = window.location.hostname;
     const siteKey = getSiteKey(hostname);
 
+    // Do not show the banner on student signup or checkout pages.
     if (isCheckoutOrClaimPage(currentUrl)) return;
 
     const state = await getSiteState(siteKey);
+
     if (state.claimed) return;
 
+    // Detect active subscriptions for platforms where this check is supported.
     if (detectActiveSubscription(hostname)) {
-      await saveSiteState(siteKey, { claimed: true, pendingCheck: false });
+      await saveSiteState(siteKey, {
+        claimed: true,
+        pendingCheck: false
+      });
       return;
     }
 
-    if (state.pendingCheck && Date.now() - (state.claimClickedAt || 0) < CLAIM_GRACE_MS) {
+    // These platforms should show the original banner again on every new visit.
+    const alwaysShowOriginalOnReturn =
+      /notion|figma|myunidays/i.test(hostname);
+
+    // Keep the existing grace period for other supported platforms.
+    if (
+      !alwaysShowOriginalOnReturn &&
+      state.pendingCheck &&
+      Date.now() - (state.claimClickedAt || 0) < 15 * 60 * 1000
+    ) {
       return;
     }
 
@@ -381,20 +379,25 @@
 
     ensureFontLoaded();
 
-    const resolved = resolveCategory(config, hostname);
-    if (!resolved) return;
+    const {
+      category,
+      activeIndex: primaryIndex
+    } = resolveCategory(config, hostname);
 
-    const { category, activeIndex: primaryIndex } = resolved;
     const primaryOffer = category.offers[primaryIndex];
-    const similarOffers = category.offers.filter((_, idx) => idx !== primaryIndex);
+
+    const similarOffers = category.offers.filter(
+      (_, idx) => idx !== primaryIndex
+    );
 
     let selectedOffer = primaryOffer;
     let showSteps = false;
     let showAlternatives = false;
     let isMinimized = false;
-    let isFollowUpMode = Boolean(state.pendingCheck);
 
-    // Platform-specific brand colours
+    let isFollowUpMode =
+      Boolean(state.pendingCheck) && !alwaysShowOriginalOnReturn;
+
     const baseTheme = category.theme || {};
 
     const platformThemes = {
@@ -412,15 +415,25 @@
       }
     };
 
-    const platformTheme =
-      platformThemes[String(primaryOffer.match || "").toLowerCase()] || {};
+    const platformTheme = hostname.toLowerCase().includes("notion")
+      ? platformThemes.notion
+      : hostname.toLowerCase().includes("figma")
+      ? platformThemes.figma
+      : hostname.toLowerCase().includes("myunidays")
+      ? platformThemes.myunidays
+      : {};
 
     const t = {
       bg: baseTheme.bg || "#111318",
       surface: baseTheme.surface || "#181c24",
       border: "rgba(255, 255, 255, 0.11)",
-      accent: platformTheme.accent || baseTheme.border || baseTheme.accent || "#38bdf8",
-      accentText: platformTheme.accentText || baseTheme.accentText || "#07121c",
+      accent: platformTheme.accent ||
+        baseTheme.border ||
+        baseTheme.accent ||
+        "#38bdf8",
+      accentText: platformTheme.accentText ||
+        baseTheme.accentText ||
+        "#07121c",
       muted: "#a1a8b3",
       text: "#f4f4f6"
     };
@@ -464,6 +477,7 @@
         return;
       }
 
+      // Follow-up check-in card for platforms that retain pending checks.
       if (isFollowUpMode) {
         banner.innerHTML = `
           <div style="
@@ -488,7 +502,6 @@
                 <span style="font-weight:700; font-size:16px; letter-spacing:-0.02em; color:${t.text};">Perq</span>
                 <span style="font-weight:400; font-size:13px; color:${t.muted};">· Quick check-in</span>
               </div>
-
               <button type="button" id="perq-close-btn" aria-label="Minimize" style="
                 background:none;
                 border:none;
@@ -545,20 +558,31 @@
 
         document.getElementById("perq-got-it-btn").onclick = async () => {
           banner.remove();
-          await saveSiteState(siteKey, { claimed: true, pendingCheck: false });
+          await saveSiteState(siteKey, {
+            claimed: true,
+            pendingCheck: false
+          });
         };
 
         document.getElementById("perq-not-yet-btn").onclick = async () => {
           isFollowUpMode = false;
-          await saveSiteState(siteKey, { pendingCheck: false, claimClickedAt: 0 });
+
+          await saveSiteState(siteKey, {
+            pendingCheck: false,
+            claimClickedAt: 0
+          });
+
           drawCard();
         };
 
         return;
       }
 
-      const priceLabel = selectedOffer.price || selectedOffer.offer || "Student discount";
-      const savingsLabel = selectedOffer.savings || "Student savings";
+      const priceLabel =
+        selectedOffer.price || selectedOffer.offer || "Student discount";
+
+      const savingsLabel =
+        selectedOffer.savings || "Student savings";
 
       const altListHtml = similarOffers
         .map((item, idx) => {
@@ -589,7 +613,8 @@
         })
         .join("");
 
-      const stepsList = Array.isArray(selectedOffer.steps) ? selectedOffer.steps : [];
+      const stepsList =
+        Array.isArray(selectedOffer.steps) ? selectedOffer.steps : [];
 
       banner.innerHTML = `
         <div style="
@@ -614,7 +639,6 @@
               <span style="font-weight:700; font-size:16px; letter-spacing:-0.02em; color:${t.text};">Perq</span>
               <span style="font-weight:400; font-size:13px; color:${t.muted};">· ${category.label}</span>
             </div>
-
             <button type="button" id="perq-close-btn" aria-label="Minimize" title="Minimize" style="
               background:none;
               border:none;
@@ -699,7 +723,6 @@
               <div style="font-weight:600; font-size:13px; margin-bottom:8px; color:${t.text};">
                 Proof: <span style="font-weight:400; color:${t.muted};">${selectedOffer.proof || "College ID"}</span>
               </div>
-
               <div style="color:${t.muted}; font-weight:400;">
                 ${stepsList.join("<br/>")}
               </div>
@@ -714,7 +737,6 @@
             ">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
                 <span style="font-weight:600; font-size:13px; color:${t.text};">Other ${category.label} options</span>
-
                 <button type="button" id="perq-reset-main" style="
                   background:none;
                   border:none;
@@ -725,7 +747,6 @@
                   cursor:pointer;
                 ">Reset to ${primaryOffer.brand.split(" ")[0]}</button>
               </div>
-
               <div style="display:flex; flex-direction:column; gap:8px;">
                 ${altListHtml}
               </div>
@@ -734,18 +755,23 @@
         </div>
       `;
 
+      // For Notion, Figma and UNiDAYS, don't save a pending check-in.
+      // Their original banner will return on the next visit.
       document.getElementById("perq-claim-link").onclick = async () => {
         banner.remove();
 
-        await saveSiteState(siteKey, {
-          pendingCheck: true,
-          claimClickedAt: Date.now()
-        });
+        if (!alwaysShowOriginalOnReturn) {
+          await saveSiteState(siteKey, {
+            pendingCheck: true,
+            claimClickedAt: Date.now()
+          });
+        }
       };
 
       banner.querySelectorAll(".perq-alt-row").forEach((btn) => {
         btn.onclick = () => {
-          const picked = similarOffers[Number(btn.getAttribute("data-sim-idx"))];
+          const picked =
+            similarOffers[Number(btn.getAttribute("data-sim-idx"))];
 
           if (picked) {
             selectedOffer = picked;
@@ -790,7 +816,11 @@
 
       document.getElementById("perq-already-btn").onclick = async () => {
         banner.remove();
-        await saveSiteState(siteKey, { claimed: true, pendingCheck: false });
+
+        await saveSiteState(siteKey, {
+          claimed: true,
+          pendingCheck: false
+        });
       };
     }
 
@@ -808,6 +838,7 @@
       lastUrl = window.location.href;
 
       const existing = document.getElementById("perq-floating-banner");
+
       if (existing) existing.remove();
 
       renderBanner();
